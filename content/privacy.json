@@ -8,32 +8,32 @@
     {
       "id": "data-categories",
       "title": "我们收集哪些数据",
-      "body": "本站处理以下类别的数据：What a visitor gives the tool (files, text, settings)（来源：the visitor；用途：to do the job the visitor asked for；保留：only for the request; not kept after it unless the visitor saves it；处理方：the visitor's own browser；法律依据：contract）；Account email（来源：the visitor, at sign-in；用途：sign-in, purchases and the receipts and notices that go with them；保留：while the account is open, then deleted on request；处理方：the site's sign-in provider；法律依据：contract）；Payment details（来源：the visitor, at checkout；用途：to take payment；保留：held by the payment provider, never by this site；处理方：the hosted payment provider；法律依据：contract）。超出所述范围的个人数据不会被收集。 为了解哪些页面对访客有用，正式站会以汇总方式统计页面浏览和点击次数。统计不使用 Cookie、不使用访客或会话标识、不读取或写入你设备上的任何存储，各次记录互不关联，也无法关联到你本人；浏览器发送“请勿跟踪”或“全球隐私控制”信号时不会被统计。"
+      "body": "你在[闭环换汇测算](/)中输入的金额、币种、汇率、费用、优惠条件和时间只用于你发起的计算。本站不要求银行账号、交易凭证或身份证件。\n通过联系表单发送的邮箱和留言会提交给本站，用于核实问题、回复你或处理个人资料请求。请勿在留言中附上敏感交易资料。\n正式站会以汇总方式统计页面浏览、点击和测算开始、完成及出错的次数，以判断哪些页面有用、哪些操作容易出错。统计不含报价、金额或留言，不使用 Cookie、访客或会话标识，不读写设备存储。各次统计记录互不关联。浏览器发送“请勿跟踪”或“全球隐私控制”信号时不会被统计。"
     },
     {
       "id": "processors",
       "title": "数据处理方",
-      "body": "处理这些数据的一方：the visitor's own browser：What a visitor gives the tool (files, text, settings)；the site's sign-in provider：Account email；the hosted payment provider：Payment details。除此之外，数据不会提供给其他任何一方。"
+      "body": "你的浏览器负责生成账单，不会把计算输入发送给运营者。本站通过 Cloudflare 提供网页、接收并存储主动提交的留言和汇总统计。运营者可读取留言以便回复。\n目前不开放登录和付款。若日后开放，登录服务商将处理账户邮箱，用于身份验证、购买通知和收据。支付资料将由托管的支付服务商处理，本站不会保存银行卡信息。"
     },
     {
       "id": "retention",
       "title": "数据保留",
-      "body": "各类数据的保留期限：What a visitor gives the tool (files, text, settings)：only for the request; not kept after it unless the visitor saves it；Account email：while the account is open, then deleted on request；Payment details：held by the payment provider, never by this site。期限届满后数据会被删除。"
+      "body": "计算内容只保留在当前页面中。清空重算会移除本次输入和结果，但不会清除你已经复制到剪贴板或保存到其他应用中的内容。\n联系表单提交的资料保存在本站数据库中，不会随浏览器关闭而删除。你可以申请删除。若账户功能开放，账户邮箱将在账户有效期间保留，之后可申请删除；付款资料由支付服务商按其政策保留。"
     },
     {
       "id": "rights-contact",
       "title": "你的权利",
-      "body": "你有权了解、更正或要求删除与你相关的数据。通过本站页面提供的联系渠道提出请求，运营者会在合理时限内回应。"
+      "body": "你可以要求查阅、更正或删除与你有关的资料。请用原留言邮箱通过[联系表单](/contact/)提供大致提交日期和请求内容，运营者会在合理时限内回应。"
     },
     {
       "id": "non-affiliation",
       "title": "非官方声明",
-      "body": "本站是独立的非官方资料站，与其所介绍的产品或商标持有者无从属、赞助或背书关系。所有商标归其各自持有者所有。"
+      "body": "本站独立运营，与提及的机构或商标持有者没有从属、赞助或背书关系。所有商标归各自持有者所有。"
     },
     {
       "id": "your-files",
-      "title": "你的文件",
-      "body": "在你设备上运行的处理不会上传任何文件。本站只匿名记录每次处理的概况（如时长、格式、是否成功），不记录文件内容或文件名。"
+      "title": "复制与分享",
+      "body": "测算无需上传文件。复制账单会包含逐段报价与备注，请在转发前检查内容。如果只想分享工具，请选择“复制不含报价的链接”。"
     }
   ],
   "schema": {
