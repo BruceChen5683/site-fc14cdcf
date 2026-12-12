@@ -1,3 +1,4 @@
+import {api} from './backend/api.mjs';
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -159,8 +160,10 @@ export function cacheControlFor(pathname, status) {
 export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
-    if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
-    const response = await env.ASSETS.fetch(request);
+    if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, ...(env.SHIPSITE_ENVIRONMENT === "preview" ? {"X-Robots-Tag":"noindex, nofollow"} : {}), "Cache-Control": "public, max-age=3600" } });
+    const url=new URL(request.url);
+    if(env.SHIPSITE_ENVIRONMENT==='production' && env.NEXT_PUBLIC_SITE_URL && url.hostname.endsWith('.workers.dev') && url.host!==new URL(env.NEXT_PUBLIC_SITE_URL).host) return Response.redirect(new URL(env.NEXT_PUBLIC_SITE_URL).origin+url.pathname+url.search,301);
+    const response = url.pathname.startsWith('/api/') ? await api(request,env) : await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
@@ -176,6 +179,7 @@ export default {
     headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com`);
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
     headers.set("X-Content-Type-Options", "nosniff");
+    if (preview) headers.set("X-Robots-Tag","noindex, nofollow");
     if (!preview) headers.set("X-Frame-Options", "DENY");
     else headers.delete("X-Frame-Options");
     headers.set("Referrer-Policy", referrerPolicyFor(request.url));

@@ -12,13 +12,13 @@
 // report on a fetch / sendBeacon to /api/_site/events (an in-memory entry alone proves no delivery; an older site's
 // helper posts there itself). In "aggregate" mode a browser sending Do Not Track or Global Privacy Control is not
 // counted, as the site's privacy page says. An automated browser's events are marked probe: 1 (automated()).
-import { eventAliases } from "./shipsite-funnel";
+// Free launch: only canonical kit events, no selling delegate or legacy aliases.
 import measurementMode from "./shipsite-measure-mode";
 
 type Props = Record<string, string | number | boolean>;
 type Recorded = { name: string; path: string; at: string; props?: Props; kit?: boolean };
 
-const canonical = (name: string) => Object.prototype.hasOwnProperty.call(eventAliases, name) ? eventAliases[name] : name;
+const canonical = (name: string) => name;
 const NAME = /^[a-z][a-z0-9_]{1,39}$/;
 const ROUTE = "/api/_site/events";
 /** The same step of the same attempt on the same page within this long is one step. */

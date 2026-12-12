@@ -1,0 +1,3 @@
+import type {PageTable} from '@/lib/content'
+export function rich(text:string){return text.split(/(\[[^\]]+\]\([^)]+\))/g).map((v,i)=>{const m=v.match(/^\[([^\]]+)\]\((https?:\/\/[^)]+|\/[^)]*|#[^)]+)\)$/);return m?<a key={i} href={m[2]}>{m[1]}</a>:v})}
+export function RateTable({data}: {data:PageTable}){return <div className="ss-scroll"><table><caption>{data.caption} <time dateTime={data.lastCheckedAt}>{data.lastCheckedAt}</time></caption><thead><tr>{data.columns.map(h=><th scope="col" key={h}>{h}</th>)}</tr></thead><tbody>{data.rows.map((row,i)=><tr key={i}>{row.cells.map((cell,j)=><td key={j}>{!j&&row.sourceUrl?<a href={row.sourceUrl}>{cell}</a>:rich(cell)}</td>)}</tr>)}</tbody></table></div>}

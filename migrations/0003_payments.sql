@@ -1,0 +1,8 @@
+CREATE TABLE orders(id TEXT PRIMARY KEY,user_id TEXT REFERENCES users(id) ON DELETE SET NULL,workspace_id TEXT REFERENCES workspaces(id) ON DELETE SET NULL,intent TEXT NOT NULL,provider_order_id TEXT UNIQUE,tier TEXT NOT NULL CHECK(tier IN ('reconcile','reconcile-year','review','review-year')),amount_cents INTEGER NOT NULL CHECK(amount_cents>0),renewal_cents INTEGER NOT NULL,currency TEXT NOT NULL CHECK(currency='USD'),intro_offer INTEGER NOT NULL DEFAULT 0,status TEXT NOT NULL,entitlements_json TEXT NOT NULL,delivery_by INTEGER,created_at INTEGER NOT NULL,updated_at INTEGER NOT NULL,UNIQUE(user_id,intent));
+CREATE INDEX orders_buyer ON orders(user_id,created_at);
+CREATE INDEX orders_workspace ON orders(workspace_id,status);
+CREATE UNIQUE INDEX intro_paid_once ON orders(user_id) WHERE intro_offer=1 AND status IN ('pending','paid','fulfilled','refunded');
+CREATE TABLE plans(workspace_id TEXT PRIMARY KEY REFERENCES workspaces(id) ON DELETE CASCADE,order_id TEXT NOT NULL REFERENCES orders(id),provider_subscription_id TEXT NOT NULL UNIQUE,tier TEXT NOT NULL,status TEXT NOT NULL,period_start INTEGER NOT NULL,period_end INTEGER NOT NULL,anchor_day INTEGER NOT NULL,auto_renew INTEGER NOT NULL,ledger_limit INTEGER,export_limit INTEGER,seat_limit INTEGER,delivery_by INTEGER,last_event_at INTEGER NOT NULL);
+CREATE INDEX plans_expiry ON plans(status,period_end);
+CREATE TABLE payment_events(event_id TEXT PRIMARY KEY,order_id TEXT NOT NULL REFERENCES orders(id),event_type TEXT NOT NULL,event_at INTEGER NOT NULL,processed_at INTEGER NOT NULL);
+CREATE INDEX payment_events_order ON payment_events(order_id,event_at);

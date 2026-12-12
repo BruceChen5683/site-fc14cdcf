@@ -1,0 +1,6 @@
+CREATE TABLE usage_periods(workspace_id TEXT NOT NULL REFERENCES workspaces(id) ON DELETE CASCADE,period_start INTEGER NOT NULL,period_end INTEGER NOT NULL,operation TEXT NOT NULL CHECK(operation IN ('ledger','export')),used INTEGER NOT NULL DEFAULT 0 CHECK(used>=0),quota INTEGER NOT NULL CHECK(quota>=0),PRIMARY KEY(workspace_id,period_start,operation));
+CREATE INDEX usage_period_end ON usage_periods(period_end);
+CREATE TABLE usage_receipts(id TEXT PRIMARY KEY,workspace_id TEXT NOT NULL REFERENCES workspaces(id) ON DELETE CASCADE,user_id TEXT NOT NULL,period_start INTEGER NOT NULL,operation TEXT NOT NULL,request_key TEXT NOT NULL,request_hash TEXT NOT NULL,quantity INTEGER NOT NULL CHECK(quantity>0),remaining INTEGER,created_at INTEGER NOT NULL,expires_at INTEGER NOT NULL,UNIQUE(workspace_id,user_id,request_key));
+CREATE INDEX usage_receipts_expiry ON usage_receipts(expires_at);
+CREATE TABLE export_permits(token_hash TEXT PRIMARY KEY,receipt_id TEXT NOT NULL UNIQUE REFERENCES usage_receipts(id) ON DELETE CASCADE,workspace_id TEXT NOT NULL,user_id TEXT NOT NULL,operation TEXT NOT NULL CHECK(operation='export'),expires_at INTEGER NOT NULL,redeemed_at INTEGER);
+CREATE INDEX export_permits_expiry ON export_permits(expires_at);

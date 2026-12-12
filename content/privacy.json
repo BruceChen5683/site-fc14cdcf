@@ -1,42 +1,45 @@
 {
-  "title": "各国之间的汇率差套利机会｜隐私说明",
-  "description": "了解免费测算输入与联系表单资料如何处理，以及如何提出个人资料请求。",
-  "h1": "隐私说明",
-  "heroText": "免费测算和主动留言是两回事。下面说明哪些资料用于计算，哪些会发给本站。",
+  "title": "隐私政策 — 各国之间的汇率差套利机会",
+  "description": "各国之间的汇率差套利机会 的隐私政策：数据实践、承诺与联系方式。",
+  "h1": "隐私政策",
+  "heroText": "本页说明 各国之间的汇率差套利机会 的隐私政策。最后更新见页脚版权年份；实践如有变更会先更新本页。",
   "ctas": [],
   "sections": [
     {
-      "id": "inputs",
-      "title": "免费测算输入",
-      "body": "[免费闭环换汇测算](/)在你的浏览器里使用所填金额和报价，不需要银行账号、交易凭证或身份资料。"
+      "id": "data-categories",
+      "title": "我们收集哪些数据",
+      "body": "本站处理以下类别的数据：What a visitor gives the tool (files, text, settings)（来源：the visitor；用途：to do the job the visitor asked for；保留：only for the request; not kept after it unless the visitor saves it；处理方：the visitor's own browser；法律依据：contract）；Account email（来源：the visitor, at sign-in；用途：sign-in, purchases and the receipts and notices that go with them；保留：while the account is open, then deleted on request；处理方：the site's sign-in provider；法律依据：contract）；Payment details（来源：the visitor, at checkout；用途：to take payment；保留：held by the payment provider, never by this site；处理方：the hosted payment provider；法律依据：contract）。超出所述范围的个人数据不会被收集。 为了解哪些页面对访客有用，正式站会以汇总方式统计页面浏览和点击次数。统计不使用 Cookie、不使用访客或会话标识、不读取或写入你设备上的任何存储，各次记录互不关联，也无法关联到你本人；浏览器发送“请勿跟踪”或“全球隐私控制”信号时不会被统计。"
     },
     {
-      "id": "support-data",
-      "title": "留言和联系方式",
-      "body": "联系表单会把留言和你留下的联系方式发给本站，用于处理问题和回复。请先删去报价材料里能识别客户或交易对手的信息。"
+      "id": "processors",
+      "title": "数据处理方",
+      "body": "处理这些数据的一方：the visitor's own browser：What a visitor gives the tool (files, text, settings)；the site's sign-in provider：Account email；the hosted payment provider：Payment details。除此之外，数据不会提供给其他任何一方。"
     },
     {
-      "id": "data-requests",
-      "title": "查询、更正或删除",
-      "body": "如需查询、更正或删除留言中提供的个人资料，请通过[联系表单](/contact/)说明请求，并提供能定位该留言的信息，例如提交日期。"
+      "id": "retention",
+      "title": "数据保留",
+      "body": "各类数据的保留期限：What a visitor gives the tool (files, text, settings)：only for the request; not kept after it unless the visitor saves it；Account email：while the account is open, then deleted on request；Payment details：held by the payment provider, never by this site。期限届满后数据会被删除。"
+    },
+    {
+      "id": "rights-contact",
+      "title": "你的权利",
+      "body": "你有权了解、更正或要求删除与你相关的数据。通过本站页面提供的联系渠道提出请求，运营者会在合理时限内回应。"
+    },
+    {
+      "id": "non-affiliation",
+      "title": "非官方声明",
+      "body": "本站是独立的非官方资料站，与其所介绍的产品或商标持有者无从属、赞助或背书关系。所有商标归其各自持有者所有。"
+    },
+    {
+      "id": "your-files",
+      "title": "你的文件",
+      "body": "在你设备上运行的处理不会上传任何文件。本站只匿名记录每次处理的概况（如时长、格式、是否成功），不记录文件内容或文件名。"
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "首页",
-        "item": "https://site.example/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "隐私说明",
-        "item": "https://site.example/privacy/"
-      }
-    ]
+    "@type": "WebPage",
+    "name": "隐私政策",
+    "dateModified": "2026-12-12"
   }
 }

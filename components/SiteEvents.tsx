@@ -9,8 +9,7 @@
 //   - paywall_shown and cta_click from the selling funnel's marks (lib/shipsite-funnel.js), unless the site installed it.
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { mayReport, pageView, track, trackSeen } from "../lib/shipsite-events";
-import { installShipsiteFunnel } from "../lib/shipsite-funnel";
+import { pageView, track, trackSeen } from "../lib/shipsite-events";
 import { TOOL_FRAME, toolState, toolStep, type ToolRun } from "../lib/shipsite-steps";
 
 function watch(): void {
@@ -23,7 +22,7 @@ function watch(): void {
   // is the current change's new value, even when working and success were committed in the same tick.
   new MutationObserver((changes) => {
     const next = new Map<Element, string | null>();
-    const transitions = [];
+    const transitions: {root:Element;before:ReturnType<typeof toolState>;after:ReturnType<typeof toolState>}[] = [];
     for (const change of changes.reverse()) {
       const root = change.target as Element;
       if (!root.matches(TOOL_FRAME)) continue;
@@ -45,7 +44,6 @@ function watch(): void {
     const format = control.getAttribute("data-shipsite-export") || control.getAttribute("data-tool-download") || "";
     trackSeen("export", /^[a-z0-9][a-z0-9_.-]{0,19}$/i.test(format) ? { format } : {});
   }, true);
-  try { installShipsiteFunnel((name, props) => track(name, props, { kit: true }), mayReport); } catch { /* the page keeps working */ }
 }
 
 export function SiteEvents() {
