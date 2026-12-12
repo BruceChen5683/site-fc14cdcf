@@ -4,7 +4,9 @@ import {ToolFrame,PrimaryAction,Fields} from '../Layout'
 import type {UiStrings} from '../../lib/ui-strings'
 import {decimal,exchange,breakEven,places,hundred,Ratio} from '../../lib/exchange'
 
+// Reuse the static options across edits to the amount and rates.
 const currencies='USD EUR CNY GBP JPY HKD AUD CAD SGD CHF NZD KRW INR THB VND MYR IDR PHP TWD AED BRL MXN ZAR SEK DKK NOK ISK PLN HUF CZK TRY BHD KWD JOD OMR TND CLP SAR ILS RON'.split(' ')
+const currencyOptions=currencies.map(c=><option key={c}>{c}</option>)
 const fees=['fixedIn','percentIn','fixedOut','percentOut'] as const
 const numbers=[...fees,'min','max','regular'] as const
 const notes=['channel','stamp','until','method','duration','condition'] as const
@@ -64,19 +66,19 @@ export default function Loop({t}:{t:UiStrings}){
  const errors=state==='error'?result?.errors||{}:{}
  const error=(id:string)=>errors[id]?<small className="issue" id={id+'-error'}>{errors[id]}</small>:null
  const props=(id:string)=>({id,name:id,'data-tool-input':id,'aria-invalid':!!errors[id],'aria-describedby':errors[id]?id+'-error':undefined})
- const select=(i:number)=>{const id=i<0?'base':hook(i,'to');return <select {...props(id)} aria-label={i<0?t.currency:leg(t,i)+t.target} value={i<0?s.base:s.legs[i].to} onChange={e=>{const to=e.target.value;if(i<0)change({...s,base:to,legs:s.legs.map((l,j)=>j===last?{...l,to}:l)});else update(i,{to})}}>{currencies.map(c=><option key={c}>{c}</option>)}</select>}
+ const select=(i:number)=>{const id=i<0?'base':hook(i,'to');return <select {...props(id)} aria-label={i<0?t.currency:leg(t,i)+t.target} value={i<0?s.base:s.legs[i].to} onChange={e=>{const to=e.target.value;if(i<0)change({...s,base:to,legs:s.legs.map((l,j)=>j===last?{...l,to}:l)});else update(i,{to})}}>{currencyOptions}</select>}
  function run(draft:Sheet){
   const id=++job.current;set(draft);status('working');progress(1);say('');manualSet('')
   let n=1
   const tick=()=>{if(job.current!==id)return
-   if(n<draft.legs.length){progress(++n);requestAnimationFrame(tick);return}
+   if(n<draft.legs.length){progress(++n);window.setTimeout(tick,0);return}
    const res=compute(draft,t);save(res);const bad=Object.keys(res.errors)[0];status(bad?'error':'success')
    const el=document.getElementById(bad)
    if(extra.current)extra.current.open=!!el&&extra.current.contains(el)
-   requestAnimationFrame(()=>{if(el)el.focus();else answer.current?.scrollIntoView({block:'nearest'})})
-  };requestAnimationFrame(tick)
+   requestAnimationFrame(()=>{if(job.current!==id)return;if(el)el.focus();else answer.current?.scrollIntoView({block:'nearest'})})
+  };window.setTimeout(tick,0)
  }
- const quiet=(text:string,fn:()=>void)=><button type="button" className="quiet" onClick={fn}>{text}</button>
+ const quiet=(text:string,fn:()=>void,format?:string)=><button data-shipsite-export={format} type="button" className="quiet" onClick={fn}>{text}</button>
  const missing=s.legs.flatMap((l,i)=>l.rate.trim()?[]:[leg(t,i)])
  const need=missing.length||!s.amount.trim()
  const editor=<form noValidate onSubmit={e=>{e.preventDefault();if(!working)run(s)}}>
@@ -97,7 +99,7 @@ export default function Loop({t}:{t:UiStrings}){
  const bill=r&&r.net?[t.net+' '+r.net,r.summary,r.balance,t.zero+t.time,...r.warnings,r.repeat,...r.lines,r.date].filter(Boolean).join('\n'):''
  const output=r&&<div ref={answer} className="answer p-related" role="status" aria-live="polite" data-tool-output="loop">
  {state!=='success'&&state!=='error'&&<strong>{t.old}</strong>}
- {r.net?<><div className="ss-repel"><b className="text-heading">{t.net} {r.net}</b>{quiet(t.copy,()=>copy(bill))}</div><div>{r.summary}</div><div>{r.balance}</div><div>{r.lines.slice(0,-1).map(x=>x.split('\n')[3]).join(' → ')}</div><div>{t.zero}{t.time}</div>{r.warnings.map(x=><div key={x}>{x}</div>)}{r.repeat&&<b>{r.repeat}</b>}</>:<div>{t.partial.replace('{n}',String(r.lines.length))}　{missing.length?t.missing+missing.join('、'):t.fix}</div>}
+ {r.net?<><div className="ss-repel"><b className="text-heading">{t.net} {r.net}</b>{quiet(t.copy,()=>copy(bill),'text')}</div><div>{r.summary}</div><div>{r.balance}</div><div>{r.lines.slice(0,-1).map(x=>x.split('\n')[3]).join(' → ')}</div><div>{t.zero}{t.time}</div>{r.warnings.map(x=><div key={x}>{x}</div>)}{r.repeat&&<b>{r.repeat}</b>}</>:<div>{t.partial.replace('{n}',String(r.lines.length))}　{missing.length?t.missing+missing.join('、'):t.fix}</div>}
  {r.lines.length>0&&<details><summary>{t.detail}</summary>{r.lines.map((x,i)=><p key={i}>{x}</p>)}<p>{r.date}</p></details>}
  <div className="ss-cluster">{quiet(t.share,()=>copy(location.origin+'/#calculator'))}{quiet(t.reset,()=>{change(fresh());save(null);document.getElementById('amount')?.focus()})}</div>{message}{manual&&<textarea aria-label={t.copy} readOnly value={manual} onFocus={e=>e.target.select()}/>}</div>
  return <div data-capability="loop" data-operation="tool-spec" data-state={state} data-error={state==="error"?"invalid_input":undefined} data-tool="loop"><ToolFrame label={t.title} input={editor} result={output}/>{quiet(t.example,()=>{document.getElementById('calculator')?.scrollIntoView();run({amount:'1010',base:'EUR',legs:[{...row('USD','1.0820'),fixedIn:'10',channel:t.ecb},{...row('JPY','161.20147874306839186691'),channel:t.ecb},{...row('EUR','174.42'),divide:true,channel:t.ecb}]})})}</div>

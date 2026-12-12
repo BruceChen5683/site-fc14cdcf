@@ -12,13 +12,13 @@
 // report on a fetch / sendBeacon to /api/_site/events (an in-memory entry alone proves no delivery; an older site's
 // helper posts there itself). In "aggregate" mode a browser sending Do Not Track or Global Privacy Control is not
 // counted, as the site's privacy page says. An automated browser's events are marked probe: 1 (automated()).
-// Free launch: only canonical kit events, no selling delegate or legacy aliases.
+import { eventAliases } from "./shipsite-funnel";
 import measurementMode from "./shipsite-measure-mode";
 
 type Props = Record<string, string | number | boolean>;
 type Recorded = { name: string; path: string; at: string; props?: Props; kit?: boolean };
 
-const canonical = (name: string) => name;
+const canonical = (name: string) => Object.prototype.hasOwnProperty.call(eventAliases, name) ? eventAliases[name] : name;
 const NAME = /^[a-z][a-z0-9_]{1,39}$/;
 const ROUTE = "/api/_site/events";
 /** The same step of the same attempt on the same page within this long is one step. */
@@ -153,7 +153,7 @@ export function noteOwnReport(url: unknown, body: unknown): void {
     } catch { /* not an event body */ }
   };
   if (typeof body === "string") note(body);
-  else if (typeof Blob !== "undefined" && body instanceof Blob) body.text().then(note, () => undefined);
+  else if (typeof Blob !== "undefined" && body instanceof Blob) body.text().then(note, (): undefined => undefined);
 }
 
 /** Once per page: see the site's own fetch / sendBeacon reports, so a step its helper already sent is not sent again. */
@@ -167,7 +167,7 @@ function watchOwnReports(): void {
     const send = w.fetch;
     if (typeof send === "function") w.fetch = (...args: any[]) => {
       const response = send.apply(w, args);
-      if (args[1]?.body && isEventsRoute(args[0])) response.then((r: Response) => { if (r.ok !== false) noteOwnReport(args[0], args[1].body); }, () => undefined);
+      if (args[1]?.body && isEventsRoute(args[0])) response.then((r: Response) => { if (r.ok !== false) noteOwnReport(args[0], args[1].body); }, (): undefined => undefined);
       return response;
     };
     const nav = w.navigator;
@@ -219,7 +219,7 @@ export function track(name: string, props: Props = {}, options: { kit?: boolean;
     } catch { /* falls through to fetch */ }
     // A keepalive fetch whose answer is never read stays open, and the page never goes idle: its body is cancelled.
     w.fetch(ROUTE, { method: "POST", body: payload, keepalive: true, headers: { "content-type": "application/json" } })
-      .then((response: Response) => response.body?.cancel()).catch(() => undefined);
+      .then((response: Response) => response.body?.cancel()).catch((): undefined => undefined);
   } finally {
     kitSending = false;
   }

@@ -28,7 +28,7 @@ async function event(db,data,visitor){
  const {name,path,props}=data
  if(typeof name!=='string'||!/[a-z]/.test(name)||!/^[a-z][a-z0-9_]{1,39}$/.test(name)||['purchase','refund','checkout_started'].includes(name)||typeof path!=='string'||!/^\/[a-z0-9_\/-]{0,180}$/i.test(path))return fail('invalid_event')
  if(await limited(db,'events:'+visitor,60,180))return rate()
- const safe={}
+ const safe=name==='page_view'&&props?.entrance===true?{entrance:true}:{}
  for(const [k,v] of Object.entries(props||{})){
  if(!/^(retry|probe|plan|tier|product|where|moment|reason|error|code|tool|format|operation|capability|experiment|experiment_id|variant|offer|offer_id|tier_id|product_id|funnel|duration|duration_ms|test|action|source|target|feature|state|page|mode|device)$/.test(k))continue
  if(typeof v==='boolean'||Number.isFinite(v)||typeof v==='string'&&/^[a-z0-9_.:/-]{1,80}$/i.test(v))safe[k]=v
