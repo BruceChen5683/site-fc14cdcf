@@ -1,0 +1,37 @@
+{
+  "title": "各国之间的汇率差套利机会｜使用条款",
+  "description": "了解闭环测算结果的适用范围，以及确认订阅费用和处理账单问题的方式。",
+  "h1": "使用条款",
+  "heroText": "使用本站核算换汇方案时，请区分测算结果与交易机构给出的成交条件。",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "estimates",
+      "title": "估算不是成交价",
+      "body": "[闭环换汇测算](/)按所填条件估算，不构成投资建议或收益保证。若填入的是参考汇率，交易前应向办理机构确认实际报价、有效期和费用。"
+    },
+    {
+      "id": "subscription",
+      "title": "订阅与扣款",
+      "body": "各档权益见[团队定价](/pricing/)；付款前请在结账页核对本次金额和续费周期。如需取消订阅或核对退款与扣款，可[联系本站](/contact/)。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "首页",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "使用条款",
+        "item": "https://site.example/terms/"
+      }
+    ]
+  }
+}

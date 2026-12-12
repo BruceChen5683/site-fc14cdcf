@@ -1,0 +1,42 @@
+{
+  "title": "各国之间的汇率差套利机会｜隐私说明",
+  "description": "了解免费测算输入与联系表单资料如何处理，以及如何提出个人资料请求。",
+  "h1": "隐私说明",
+  "heroText": "免费测算和主动留言是两回事。下面说明哪些资料用于计算，哪些会发给本站。",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "inputs",
+      "title": "免费测算输入",
+      "body": "[免费闭环换汇测算](/)在你的浏览器里使用所填金额和报价，不需要银行账号、交易凭证或身份资料。"
+    },
+    {
+      "id": "support-data",
+      "title": "留言和联系方式",
+      "body": "联系表单会把留言和你留下的联系方式发给本站，用于处理问题和回复。请先删去报价材料里能识别客户或交易对手的信息。"
+    },
+    {
+      "id": "data-requests",
+      "title": "查询、更正或删除",
+      "body": "如需查询、更正或删除留言中提供的个人资料，请通过[联系表单](/contact/)说明请求，并提供能定位该留言的信息，例如提交日期。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "首页",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "隐私说明",
+        "item": "https://site.example/privacy/"
+      }
+    ]
+  }
+}

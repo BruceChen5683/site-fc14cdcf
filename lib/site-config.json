@@ -1,0 +1,793 @@
+{
+  "title": "各国之间的汇率差套利机会｜闭环换汇测算",
+  "description": "填入自己的多段换汇报价与手续费，核对换回原币后的净差、净差率和逐段到账金额。免登录在浏览器计算，不提供实时信号或交易。",
+  "brandName": "各国之间的汇率差套利机会",
+  "domain": "site-fc14cdcf.shipsite-preview.dev",
+  "language": "zh",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "团队定价｜各国之间的汇率差套利机会",
+    "description": "比较免费测算、核账版和复核版，查看订阅价格、用量和导出额度。",
+    "index": false,
+    "canonical": "/pricing/",
+    "navLabel": "团队定价",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "87af3a4b705a6f3c36cd7c08cb118c635f51ca34c69ee167c6fcaad862d08d50",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:dec576b7669f7abf0d52f675e1844cdb4398b1ad2581b8bfda6ce00968729e30",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-12"
+  },
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "各国之间的汇率差套利机会｜免费闭环换汇测算",
+    "description": "各国之间的汇率差套利机会：免费用自己的多段报价和手续费，算换回原币后差多少，并逐段核对到账金额。",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "闭环测算",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "c30304646290112c82f5bde2b7ae7710968b1c81ed8216ad777f5b7eac8b40ae",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:ceac30adf38685123f2ebf6df0ce09f8301de3b14e29e3820ed808599ed69406",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-12"
+  },
+  {
+    "path": "/about/",
+    "contentKey": "about",
+    "title": "各国之间的汇率差套利机会｜关于本站",
+    "description": "了解闭环换汇账单如何生成、本站不提供哪些服务，以及如何联系运营者。",
+    "index": false,
+    "canonical": "/about/",
+    "navLabel": "关于本站",
+    "role": "about",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/about/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "ad62d910f3b1f1cfd5aa855f85e29c7418c7bc60f06af5d887d7bb6c0d91af63",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:b28903727e35d1db812285443f09acf0b9efc2e0cb4f6055b0e931d1e98aaccd",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-12"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "各国之间的汇率差套利机会｜联系我们",
+    "description": "通过联系表单报告换汇账单问题、提出功能建议，或咨询订阅和个人资料处理。",
+    "index": false,
+    "canonical": "/contact/",
+    "navLabel": "联系我们",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "958f5d2db8fd4a14f527fc8b264106977b0e68153a226c58e23fe58640fba454",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:3c0682c01cd8632d9c52ac57aa29901c11a31cb0bf43f0609e29ad3b206d62ba",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-12"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "各国之间的汇率差套利机会｜隐私说明",
+    "description": "了解免费测算输入与联系表单资料如何处理，以及如何提出个人资料请求。",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "隐私说明",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:640d4d92f9854dbd98b455731df2505b47c6f22fe65631bce4fb79e30c44077d",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-12"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "各国之间的汇率差套利机会｜使用条款",
+    "description": "了解闭环测算结果的适用范围，以及确认订阅费用和处理账单问题的方式。",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "使用条款",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:68a1cf446a693e2078aee305fe0ed75ed8bcc32f2d9caf09fe8c233911e46fe1",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-12"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie 说明｜各国之间的汇率差套利机会",
+    "description": "了解浏览器为何保存网站数据，以及清除数据对登录状态的影响。",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Cookie 说明｜各国之间的汇率差套利机会",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:a83fe0750cca00e3a1f9ca90ddada8aa53c36b20ebdefef7b802bc412cf6b8ce",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-12"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "退款说明｜各国之间的汇率差套利机会",
+    "description": "了解如何申请核对订阅扣款，提交账单问题时应提供哪些资料。",
+    "index": false,
+    "canonical": "/refund/",
+    "navLabel": "退款说明｜各国之间的汇率差套利机会",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:aae37a58c832eca8e9aa5fc2591509b174991d606cfc43ca27f8648142529cfe",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-12"
+  }
+],
+  "nav": [
+  {
+    "label": "闭环测算",
+    "href": "/"
+  },
+  {
+    "label": "团队定价",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#82dfc5",
+  "surface": "#ffffff",
+  "text": "#082f29",
+  "accent": "#005443",
+  "font": "Public Sans, Microsoft YaHei, sans-serif"
+},
+  "visual": {
+  "navigationModel": "使用标准页头，桌面品牌、相邻测算与定价链接、右端账户同排；手机仅保留品牌和独占右侧空间的菜单按钮，账户与两链接收入同一抽",
+  "buttonGeometry": "主按钮 .ss-primary 深绿白字，次按钮 .ss-secondary 白底深边，未就绪 disabled 浅绿深",
+  "dataDisplay": "输入、就绪、运行、结果共享真实字段值；如100美元和0.9、8、0.135三段汇率，结果97.20美元，少2.80。填写",
+  "sectionSequence": [],
+  "density": "comfortable",
+  "motion": "responsive",
+  "motionMotifs": [],
+  "typeScale": 1.3,
+  "headingWeight": 700,
+  "headingCase": "none",
+  "contentMeasure": 72,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#82dfc5",
+    "surface": "#ffffff",
+    "text": "#082f29",
+    "accent": "#005443",
+    "secondary": "#dcf7ee",
+    "gradient": {
+      "angle": 195,
+      "from": "#72ceb5",
+      "to": "#5bb59e"
+    },
+    "font": "Public Sans, Microsoft YaHei, sans-serif",
+    "headingFont": "Microsoft YaHei, sans-serif"
+  },
+  "variantDefaults": {},
+  "aestheticDirection": "原币回折",
+  "customDialect": {
+    "space": {
+      "related": 0.85,
+      "group": 1,
+      "section": 1
+    },
+    "motion": {
+      "duration": 0.8,
+      "distance": 0.5,
+      "ease": "ease-out"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "换回原币还剩多少？",
+    "lede": "按你的报价和费用算出每段到账与最终净差。"
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "stack",
+        "children": [
+          {
+            "type": "hero"
+          },
+          {
+            "type": "tool",
+            "variant": "连续等式末行回折原币，差额带符号落在同一币码旁",
+            "capability": "loop"
+          }
+        ]
+      },
+      {
+        "type": "steps",
+        "source": "calculator"
+      },
+      {
+        "type": "group",
+        "children": [
+          {
+            "type": "prose",
+            "source": "method"
+          },
+          {
+            "type": "steps",
+            "source": "example"
+          },
+          {
+            "type": "table",
+            "source": "example",
+            "mobilePresentation": "cards"
+          }
+        ]
+      },
+      {
+        "type": "prose",
+        "source": "limits"
+      },
+      {
+        "type": "actions",
+        "source": "closing"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "cards",
+          "source": "plans"
+        },
+        {
+          "type": "table",
+          "source": "comparison",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "prose",
+          "source": "trust"
+        },
+        {
+          "type": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/about/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "actions"
+        },
+        {
+          "type": "prose",
+          "source": "calculation"
+        },
+        {
+          "type": "media",
+          "source": "calculation"
+        },
+        {
+          "type": "prose",
+          "source": "scope"
+        },
+        {
+          "type": "prose",
+          "source": "operator"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "actions",
+          "variant": "可提交的留言表单和送达状态"
+        },
+        {
+          "type": "prose",
+          "source": "messages"
+        },
+        {
+          "type": "prose",
+          "source": "provider-help"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "children": [
+            {
+              "type": "hero"
+            },
+            {
+              "type": "tool",
+              "variant": "连续等式末行回折原币，差额带符号落在同一币码旁",
+              "capability": "loop"
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "source": "calculator"
+        },
+        {
+          "type": "group",
+          "children": [
+            {
+              "type": "prose",
+              "source": "method"
+            },
+            {
+              "type": "steps",
+              "source": "example"
+            },
+            {
+              "type": "table",
+              "source": "example",
+              "mobilePresentation": "cards"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "limits"
+        },
+        {
+          "type": "actions",
+          "source": "closing"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "loop",
+    "title": "闭环换汇测算",
+    "jtbd": "输入起始金额及连续两至六段的币种、定向汇率、固定与比例费用及可选报价条件，按扣费侧别和逐段舍入生成闭环账单，显示条件提示、原币净差、净差率和末段盈亏平衡汇率。",
+    "inputs": [
+      {
+        "id": "amount",
+        "kind": "text",
+        "label": "起始金额",
+        "required": true
+      },
+      {
+        "id": "first",
+        "kind": "text",
+        "label": "第一段汇率",
+        "required": true
+      },
+      {
+        "id": "second",
+        "kind": "text",
+        "label": "第二段汇率",
+        "required": true
+      },
+      {
+        "id": "third",
+        "kind": "text",
+        "label": "第三段汇率"
+      },
+      {
+        "id": "fee",
+        "kind": "text",
+        "label": "第一段支付固定费"
+      },
+      {
+        "id": "percent",
+        "kind": "text",
+        "label": "第二段到账比例费（%）"
+      }
+    ],
+    "output": {
+      "label": "闭环账单",
+      "description": "默认 USD 到 EUR 到 CNY 回 USD，动态增删及改币，逐段按支付扣费、定向乘除、到账扣费、币种位数四舍五入，显示条件、逐段实收、带符号净差和百分比、回代验证的末段打平价。"
+    },
+    "acceptance": [
+      {
+        "id": "loss",
+        "given": {
+          "amount": "100",
+          "first": "0.9",
+          "second": "8",
+          "third": "0.135"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "97.20"
+          },
+          {
+            "kind": "contains",
+            "value": "-2.80%"
+          }
+        ]
+      },
+      {
+        "id": "fees",
+        "given": {
+          "amount": "101",
+          "first": "0.9",
+          "second": "8",
+          "third": "0.14",
+          "fee": "1",
+          "percent": "1"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "712.80"
+          },
+          {
+            "kind": "contains",
+            "value": "99.79"
+          },
+          {
+            "kind": "contains",
+            "value": "-1.21"
+          }
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "十进制字符串按大整数分数本机计算，报价不上传。"
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["输入起始金额及连续两至六段的币种、定向汇率、固定与比例费用及可选报价条件，按扣费侧别和逐段舍入生成闭环账单，显示条件提示、原币净差、净差率和末段盈亏平衡汇率。"],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","live_payment_keys"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "0661fe5bf74a39605c54f953cf5857fb88d2a97211bfcda1997a12420f484c43",
+  "assetPlan": [
+  {
+    "path": "/images/entities/ecb-2026-12-11-usd.svg",
+    "subject": "",
+    "purpose": "",
+    "alt": "entity icon",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "ecb-2026-12-11-usd",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/ecb-2026-12-11-jpy.svg",
+    "subject": "",
+    "purpose": "",
+    "alt": "entity icon",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "ecb-2026-12-11-jpy",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#82dfc5;--surface:#ffffff;--surface-alt:#dcf7ee;--accent:#005443;--on-accent:#ffffff;--text:#082f29;--line:#50756d;--radius:12px}body{background:var(--background);color:var(--text);line-height:1.8;font-variant-numeric:tabular-nums}.ss-tool{background:var(--surface);border-radius:var(--radius)}input,select,textarea,.ss-secondary{background:white;color:var(--text);border:2px solid var(--line);border-radius:8px}select{appearance:none}.ss-primary{background:var(--accent);color:white;border-radius:8px}button,input,select{transition:background-color 140ms ease-out}button:hover,input:hover,select:hover{outline:2px solid #005443}.ss-primary:hover{background:#004034}button:active,.ss-primary:active{background:#082f29;color:white}.ss-primary[aria-disabled=true],button:disabled,input:disabled,select:disabled{background:#aed7cb;color:#183d35}:focus-visible{outline:3px solid #082f29;outline-offset:3px}a{text-decoration:underline} @media(prefers-reduced-motion:reduce){*{transition:none;animation:none}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "loop"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap"],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "核账",
+    "links": [
+      {
+        "label": "闭环测算",
+        "href": "/"
+      },
+      {
+        "label": "团队定价",
+        "href": "/pricing/"
+      },
+      {
+        "label": "关于本站",
+        "href": "/about/"
+      },
+      {
+        "label": "联系我们",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "使用与订阅",
+    "links": [
+      {
+        "label": "隐私说明",
+        "href": "/privacy/"
+      },
+      {
+        "label": "使用条款",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookie 说明",
+        "href": "/cookies/"
+      },
+      {
+        "label": "退款说明",
+        "href": "/refund/"
+      }
+    ]
+  }
+],
+  "footerNote": "本站独立运营，与所提机构无关联。测算仅供核对，不构成投资建议。"
+}

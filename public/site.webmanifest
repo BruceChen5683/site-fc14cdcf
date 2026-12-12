@@ -1,0 +1,16 @@
+{
+  "name": "各国之间的汇率差套利机会",
+  "short_name": "各国之间的汇率差套利机会",
+  "description": "填入自己的多段换汇报价与手续费，核对换回原币后的净差、净差率和逐段到账金额。免登录在浏览器计算，不提供实时信号或交易。",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#82dfc5",
+  "theme_color": "#82dfc5",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "title": "团队定价｜各国之间的汇率差套利机会",
+  "description": "比较免费测算、核账版和复核版，查看订阅价格、用量和导出额度。",
+  "h1": "团队定价",
+  "heroText": "偶尔核对一条三角套利路径，先试算；需要定期留存账单或多人复核，再选订阅。",
+  "ctas": [
+    {
+      "label": "免费测算",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "订阅核账版（月付）",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "reconcile-monthly"
+    },
+    {
+      "label": "订阅核账版（年付）",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "reconcile-yearly"
+    },
+    {
+      "label": "订阅复核版（月付）",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "review-monthly"
+    },
+    {
+      "label": "订阅复核版（年付）",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "review-yearly"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "选择方案",
+      "body": "按使用频率选择月付或年付。",
+      "items": [
+        {
+          "title": "免费",
+          "body": "$0。按手头的报价和固定手续费测算，核对逐段到账金额及报价有效期提示。"
+        },
+        {
+          "title": "核账版",
+          "body": "$4.20 首月，~~$8.40/月~~。新客户首月 4.20 美元，仅首购一次；之后每月 8.40 美元。推荐给独立核账者。每月 100 次测算、20 次导出，1 个席位。"
+        },
+        {
+          "title": "核账版",
+          "body": "$7/月，较月付常规价省约 17%，按年扣款 $84。每月 100 次测算、20 次导出，1 个席位。"
+        },
+        {
+          "title": "复核版",
+          "body": "$16.80/月。适合多人分工复核。每月 400 次测算、80 次导出，3 个席位。"
+        },
+        {
+          "title": "复核版",
+          "body": "$14/月，较月付省约 17%，按年扣款 $168。每月 400 次测算、80 次导出，3 个席位。"
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "方案对比",
+      "body": "按账单是否需要留存和交接来选。",
+      "table": {
+        "columns": [
+          "用途",
+          "免费版",
+          "核账版",
+          "复核版"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "账单留存",
+              "查看当次结果",
+              "导出供个人核账",
+              "导出供团队复核"
+            ]
+          },
+          {
+            "cells": [
+              "复核分工",
+              "自行检查",
+              "单人使用",
+              "多人各用自己的席位"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "trust",
+      "title": "付款前确认",
+      "body": "付款前核对所选账期和本次扣款金额。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "换汇时付给银行的手续费算在订阅费里吗？",
+      "answer": "不算。订阅费只购买本站的测算权益，不包含换汇服务商的费用。"
+    },
+    {
+      "question": "取消订阅后还会续费吗？",
+      "answer": "取消是停止下一次续费。若对取消状态有疑问，请通过[账单联系表单](/contact/)提供订单编号。"
+    },
+    {
+      "question": "已扣款的订单怎样申请退款？",
+      "answer": "请按[退款说明](/refund/)提交订单资料，核对已扣款项。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "url": "https://site.example/pricing/",
+        "name": "团队定价"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "换汇时付给银行的手续费算在订阅费里吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不算。订阅费只购买本站的测算权益，不包含换汇服务商的费用。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "取消订阅后还会续费吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "取消是停止下一次续费。若对取消状态有疑问，请通过账单联系表单提供订单编号。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "已扣款的订单怎样申请退款？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "请按退款说明提交订单资料，核对已扣款项。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

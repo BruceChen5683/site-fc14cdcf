@@ -1,0 +1,48 @@
+{
+  "title": "各国之间的汇率差套利机会｜关于本站",
+  "description": "了解闭环换汇账单如何生成、本站不提供哪些服务，以及如何联系运营者。",
+  "h1": "关于本站：闭环换汇账单怎么来",
+  "heroText": "这个工具给手上已有多段换汇报价、想核对换回原币后还剩多少的人用。",
+  "ctas": [
+    {
+      "label": "试算一笔闭环换汇",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "calculation",
+      "title": "账单如何生成",
+      "body": "免费测算在浏览器里按报价方向逐段计算，把扣费币种和舍入计入账单。账单列出原币净差、净差率和末段打平所需的汇率。"
+    },
+    {
+      "id": "scope",
+      "title": "只测算，不交易",
+      "body": "本站不替你寻找可成交的报价，也不代你换汇或转账。"
+    },
+    {
+      "id": "operator",
+      "title": "谁运营本站",
+      "body": "这是由站主独立运营的网站。对某一段计算有疑问，可以用[联系表单报告计算问题](/contact/)。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "首页",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "关于本站",
+        "item": "https://site.example/about/"
+      }
+    ]
+  }
+}
