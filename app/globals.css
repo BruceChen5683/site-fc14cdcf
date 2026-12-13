@@ -78,5 +78,8 @@ button,summary{cursor:pointer}button:not(.ss-primary),summary{text-decoration:un
 .ss-tool form>.ss-cluster{margin-top:12px}.ss-tool-more{margin-block:0 8px}
 .answer{overflow-wrap:anywhere;line-height:1.55}.answer details p{margin-block:12px;white-space:pre-line}.answer .text-heading{font-size:clamp(23px,3vw,42px);color:var(--accent)}
 .ss-plan,.ss-plan[data-featured]{border:none;box-shadow:none}.ss-plan[data-featured]{background:var(--accent-soft)}
+.ss-plans-wrap:has(input[value="year"]:checked) [data-rate="month"],
+.ss-plans-wrap:not(:has(input[value="year"]:checked)) .ss-plan-terms:has(>[data-rate="year"]:only-child),
+.ss-plans-wrap:not(:has(input[value="year"]:checked)) [data-rate="year"]{display:none}
 .ss-plan-periods{background:white}.ss-plan-periods input{min-height:0;padding:0;border:none}
 @media(max-width:480px){.answer{padding:12px}.ss-tool .quote{grid-template-columns:4.7em minmax(0,1fr) 4.7em}.quote select,.quote strong{width:100%}.ss-tool .quiet{font-size:15px}.answer .ss-cluster{gap:4px 14px}}
