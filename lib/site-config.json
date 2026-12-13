@@ -71,7 +71,7 @@
       "copyContractRef": "copy:ceac30adf38685123f2ebf6df0ce09f8301de3b14e29e3820ed808599ed69406",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-12"
+      "lastModified": "2026-12-13"
     },
     {
       "path": "/about/",
@@ -808,6 +808,7 @@
       "live_payment_keys"
     ]
   },
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-YTH1F88RQN"
   }
