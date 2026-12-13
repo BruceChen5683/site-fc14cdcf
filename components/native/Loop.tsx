@@ -80,10 +80,10 @@ export default function Loop({t}:{t:UiStrings}){
  }
  const quiet=(text:string,fn:()=>void,format?:string)=><button data-shipsite-export={format} type="button" className="quiet" onClick={fn}>{text}</button>
  const missing=s.legs.flatMap((l,i)=>l.rate.trim()?[]:[leg(t,i)])
- const editor=<form aria-label={t.title} noValidate onSubmit={e=>{e.preventDefault();if(!working)run(s)}}>
-  <Fields><div className="quote"><label htmlFor="amount">{t.amount}</label><input {...props('amount')} inputMode="decimal" size={6} placeholder="0.00" value={s.amount} onChange={e=>change({...s,amount:e.target.value})}/>{select(-1)}{error('amount')}</div>
+ const editor=<div className="loop-editor">
+  <Fields><div className="quote"><label htmlFor="amount">{t.amount}</label><input {...props('amount')} type="text" inputMode="decimal" size={6} placeholder="0.00" value={s.amount} onChange={e=>change({...s,amount:e.target.value})}/>{select(-1)}{error('amount')}</div>
   {s.legs.map((l,i)=>{const from=i?s.legs[i-1].to:s.base,id=hook(i,'rate');return <div key={i} className="quote">
-  <label htmlFor={id}>1 {l.divide?l.to:from} =</label><input {...props(id)} inputMode="decimal" size={5} aria-label={leg(t,i)+t.rate} placeholder={t.rate} value={l.rate} onChange={e=>update(i,{rate:e.target.value})}/>{l.divide?<strong>{from}</strong>:i===last?<strong>↩ {s.base}</strong>:select(i)}{error(id)}{error(hook(i,'to'))}
+  <label htmlFor={id}>1 {l.divide?l.to:from} =</label><input {...props(id)} type="text" inputMode="decimal" size={5} aria-label={leg(t,i)+t.rate} placeholder={t.rate} value={l.rate} onChange={e=>update(i,{rate:e.target.value})}/>{l.divide?<strong>{from}</strong>:i===last?<strong>↩ {s.base}</strong>:select(i)}{error(id)}{error(hook(i,'to'))}
   {(l.divide||l.promo||fees.some(k=>l[k]))&&<small>{from} → {l.to}　{fees.map(k=>l[k]?t[k]+' '+l[k]+' ':'')}{l.promo?t.promo:''}</small>}</div>})}</Fields>
   <PrimaryAction type="submit" data-jtbd-action="loop" disabled={working} aria-busy={working}>{working?t.working.replace('{i}',String(step)).replace('{n}',String(last+1)):t.ready}</PrimaryAction>
   <div className="ss-cluster">{last<5&&quiet(t.add,()=>change({...s,legs:[...s.legs.slice(0,-1),{...s.legs[last],to:currencies.find(c=>c!==s.base&&c!==s.legs[last-1].to)!},row(s.base)]}))}{last>1&&quiet(t.remove,()=>change({...s,legs:[...s.legs.slice(0,-2),{...s.legs[last-1],to:s.base}]}))}</div>
@@ -92,14 +92,15 @@ export default function Loop({t}:{t:UiStrings}){
   {l.divide&&i!==last&&<label>{t.target}{select(i)}</label>}
   {[...numbers,...notes].map(k=>((k==='regular'||k==='condition')&&!l.promo)?null:<label key={k}>{t[k]} {k==='fixedIn'||k==='min'||k==='max'?from:k==='fixedOut'?l.to:''}<input {...props(hook(i,k))} aria-label={leg(t,i)+t[k]} type={k==='stamp'||k==='until'?'datetime-local':'text'} inputMode={numbers.some(v=>v===k)?'decimal':'text'} value={l[k]} onChange={e=>update(i,{[k]:e.target.value})}/>{error(hook(i,k))}</label>)}
   <label><input type="checkbox" checked={l.promo} onChange={e=>update(i,{promo:e.target.checked,regular:'',condition:''})}/>{t.promo}</label></fieldset>})}</details>
- </form>
+ </div>
  async function copy(text:string){try{await navigator.clipboard.writeText(text);say(t.copied);manualSet('')}catch{manualSet(text);say(t.failed)}}
  const r=result
  const bill=r&&r.net?[t.net+' '+r.net,r.summary,r.balance,t.zero+t.time,...r.warnings,r.repeat,...r.lines,r.date].filter(Boolean).join('\n'):''
- const output=r&&<div ref={answer} className="answer p-related" role="status" aria-live="polite" data-tool-output="loop">
+ const output=<div ref={answer} className={r?"answer p-related":undefined} role="status" aria-live="polite" data-tool-output="loop">
+ {!r?t.need:<>
  {state!=='success'&&state!=='error'&&<strong>{t.old}</strong>}
  {r.net?<><div className="ss-repel"><b className="text-heading">{t.net} {r.net}</b>{quiet(t.copy,()=>copy(bill),'text')}</div><div>{r.summary}</div><div>{r.balance}</div><div>{r.lines.slice(0,-1).map(x=>x.split('\n')[3]).join(' → ')}</div><div>{t.zero}{t.time}</div>{r.warnings.map(x=><div key={x}>{x}</div>)}{r.repeat&&<b>{r.repeat}</b>}</>:<div>{t.partial.replace('{n}',String(r.lines.length))}　{missing.length?t.missing+missing.join('、'):t.fix}</div>}
  {r.lines.length>0&&<details><summary>{t.detail}</summary>{r.lines.map((x,i)=><p key={i}>{x}</p>)}<p>{r.date}</p></details>}
- <div className="ss-cluster">{quiet(t.share,()=>copy(location.origin+'/#calculator'))}{quiet(t.reset,()=>{change(fresh());save(null);document.getElementById('amount')?.focus()})}</div>{message}{manual&&<textarea aria-label={t.copy} readOnly value={manual} onFocus={e=>e.target.select()}/>}</div>
- return <div data-capability="loop" data-operation="tool-spec" data-state={state} data-error={state==="error"?"invalid_input":undefined} data-tool="loop"><ToolFrame label={t.title} input={editor} result={output}/>{quiet(t.example,()=>{document.getElementById('calculator')?.scrollIntoView();run({amount:'1010',base:'EUR',legs:[{...row('USD','1.0820'),fixedIn:'10',channel:t.ecb},{...row('JPY','161.20147874306839186691'),channel:t.ecb},{...row('EUR','174.42'),divide:true,channel:t.ecb}]})})}</div>
+ <div className="ss-cluster">{quiet(t.share,()=>copy(location.origin+'/#calculator'))}{quiet(t.reset,()=>{change(fresh());save(null);document.getElementById('amount')?.focus()})}</div>{message}{manual&&<textarea aria-label={t.copy} readOnly value={manual} onFocus={e=>e.target.select()}/>}</>}</div>
+ return <form aria-label={t.title} noValidate onSubmit={e=>{e.preventDefault();if(!working)run(s)}} data-capability="loop" data-operation="tool-spec" data-state={state} data-error={state==="error"?"invalid_input":undefined} data-tool="loop"><ToolFrame label={t.title} input={editor} result={output}/>{quiet(t.example,()=>{document.getElementById('calculator')?.scrollIntoView();run({amount:'1010',base:'EUR',legs:[{...row('USD','1.0820'),fixedIn:'10',channel:t.ecb},{...row('JPY','161.20147874306839186691'),channel:t.ecb},{...row('EUR','174.42'),divide:true,channel:t.ecb}]})})}</form>
 }

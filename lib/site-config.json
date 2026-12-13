@@ -800,6 +800,7 @@
     }
   ],
   "footerNote": "本站独立运营，与所提机构无关联。测算仅供核对，不构成投资建议。",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -808,7 +809,6 @@
       "live_payment_keys"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-YTH1F88RQN"
   }

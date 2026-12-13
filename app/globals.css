@@ -75,7 +75,7 @@ button,summary{cursor:pointer}button:not(.ss-primary),summary{text-decoration:un
 .ss-tool .ss-primary[aria-disabled=true]{opacity:1;cursor:pointer}
 .ss-tool .ss-primary[aria-disabled=true]:active{background:#082f29;color:white}
 .ss-tool select{padding-right:24px;cursor:pointer}
-.ss-tool form>.ss-cluster{margin-top:12px}.ss-tool-more{margin-block:0 8px}
+.ss-tool .loop-editor>.ss-cluster{margin-top:12px}.ss-tool-more{margin-block:0 8px}
 .answer{overflow-wrap:anywhere;line-height:1.55}.answer details p{margin-block:12px;white-space:pre-line}.answer .text-heading{font-size:clamp(23px,3vw,42px);color:var(--accent)}
 .ss-plan,.ss-plan[data-featured]{border:none;box-shadow:none}.ss-plan[data-featured]{background:var(--accent-soft)}
 .ss-plans-wrap:has(input[value="year"]:checked) [data-rate="month"],
