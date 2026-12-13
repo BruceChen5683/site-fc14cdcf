@@ -5,7 +5,7 @@ const path = require('node:path');
 const { chromium } = require('playwright');
 const root = path.resolve(process.argv[2] || 'dist');
 const origin = 'http://localhost:48362';
-const tool = 'main [data-capability="loop"][data-operation="tool-spec"][data-tool="loop"]';
+const tool = 'main form[data-capability="loop"][data-operation="tool-spec"][data-tool="loop"]';
 const action = 'button[type="submit"][data-jtbd-action="loop"]';
 
 async function check(browser, viewport, javaScriptEnabled) {
@@ -19,14 +19,15 @@ async function check(browser, viewport, javaScriptEnabled) {
     return route.fulfill({path:file}).catch(() => route.fulfill({status:404}));
   });
   await page.goto(origin, {waitUntil:'load', timeout:15000});
-  const frame = page.locator(tool);
-  const form = frame.locator('form');
+  const form = page.locator(tool);
+  assert.ok(await form.locator('[data-tool-output=loop]').isVisible());
+  console.log('load ms', await page.evaluate(() => performance.now()));
   const submit = form.locator(action);
   // Without JS the browser parses the export itself. Script strings and
   // inert template content cannot satisfy document selectors or visibility.
   assert.equal(await page.locator('main form').count(), 1);
   assert.equal(await form.count(), 1);
-  assert.equal(await frame.getAttribute('data-state'), 'idle');
+  assert.equal(await form.getAttribute('data-state'), 'idle');
   for (const id of ['amount','base','first','to0','second','to1','third']) {
     const tag = /^(base|to)/.test(id) ? 'select' : 'input';
     const field = form.locator(`${tag}[data-tool-input="${id}"]`);
@@ -56,9 +57,12 @@ async function check(browser, viewport, javaScriptEnabled) {
     await submit.click();
     await page.locator(`${tool}[data-state="error"] #third[aria-invalid="true"]`).waitFor();
     assert.match(await form.locator('#third-error').innerText(), /大于零/);
-    await frame.getByRole('button',{name:/历史参考价重算/}).click();
+    await form.getByRole('button',{name:/历史参考价重算/}).click();
     assert.match(await output.innerText(), /原币净差 -10\.00 EUR/);
+    await page.context().grantPermissions(['clipboard-read','clipboard-write'],{origin});
     await output.locator('[data-shipsite-export="text"]').click();
+    await form.getByText('已复制',{exact:false}).first().waitFor();
+    assert.match(await page.evaluate(() => navigator.clipboard.readText()), /原币净差 -10\.00 EUR[\s\S]*161\.201478743/);
   }
   assert.deepEqual(errors, []);
   await page.close();
