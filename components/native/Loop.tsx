@@ -80,19 +80,18 @@ export default function Loop({t}:{t:UiStrings}){
  }
  const quiet=(text:string,fn:()=>void,format?:string)=><button data-shipsite-export={format} type="button" className="quiet" onClick={fn}>{text}</button>
  const missing=s.legs.flatMap((l,i)=>l.rate.trim()?[]:[leg(t,i)])
- const need=missing.length||!s.amount.trim()
- const editor=<form noValidate onSubmit={e=>{e.preventDefault();if(!working)run(s)}}>
+ const editor=<form aria-label={t.title} noValidate onSubmit={e=>{e.preventDefault();if(!working)run(s)}}>
   <Fields><div className="quote"><label htmlFor="amount">{t.amount}</label><input {...props('amount')} inputMode="decimal" size={6} placeholder="0.00" value={s.amount} onChange={e=>change({...s,amount:e.target.value})}/>{select(-1)}{error('amount')}</div>
   {s.legs.map((l,i)=>{const from=i?s.legs[i-1].to:s.base,id=hook(i,'rate');return <div key={i} className="quote">
   <label htmlFor={id}>1 {l.divide?l.to:from} =</label><input {...props(id)} inputMode="decimal" size={5} aria-label={leg(t,i)+t.rate} placeholder={t.rate} value={l.rate} onChange={e=>update(i,{rate:e.target.value})}/>{l.divide?<strong>{from}</strong>:i===last?<strong>↩ {s.base}</strong>:select(i)}{error(id)}{error(hook(i,'to'))}
   {(l.divide||l.promo||fees.some(k=>l[k]))&&<small>{from} → {l.to}　{fees.map(k=>l[k]?t[k]+' '+l[k]+' ':'')}{l.promo?t.promo:''}</small>}</div>})}</Fields>
+  <PrimaryAction type="submit" data-jtbd-action="loop" disabled={working} aria-busy={working}>{working?t.working.replace('{i}',String(step)).replace('{n}',String(last+1)):t.ready}</PrimaryAction>
   <div className="ss-cluster">{last<5&&quiet(t.add,()=>change({...s,legs:[...s.legs.slice(0,-1),{...s.legs[last],to:currencies.find(c=>c!==s.base&&c!==s.legs[last-1].to)!},row(s.base)]}))}{last>1&&quiet(t.remove,()=>change({...s,legs:[...s.legs.slice(0,-2),{...s.legs[last-1],to:s.base}]}))}</div>
   <details className="ss-tool-more" ref={extra}><summary>{t.more}</summary>{s.legs.map((l,i)=>{const from=i?s.legs[i-1].to:s.base;return <fieldset key={i}><legend>{leg(t,i)}　{from} → {l.to}</legend>
   <label>{t.inverse}<select value={Number(l.divide)} onChange={e=>update(i,{divide:e.target.value==='1'})}><option value="0">{t.multiply}　1 {from} = ? {l.to}</option><option value="1">{t.divide}　1 {l.to} = ? {from}</option></select></label>
   {l.divide&&i!==last&&<label>{t.target}{select(i)}</label>}
   {[...numbers,...notes].map(k=>((k==='regular'||k==='condition')&&!l.promo)?null:<label key={k}>{t[k]} {k==='fixedIn'||k==='min'||k==='max'?from:k==='fixedOut'?l.to:''}<input {...props(hook(i,k))} aria-label={leg(t,i)+t[k]} type={k==='stamp'||k==='until'?'datetime-local':'text'} inputMode={numbers.some(v=>v===k)?'decimal':'text'} value={l[k]} onChange={e=>update(i,{[k]:e.target.value})}/>{error(hook(i,k))}</label>)}
   <label><input type="checkbox" checked={l.promo} onChange={e=>update(i,{promo:e.target.checked,regular:'',condition:''})}/>{t.promo}</label></fieldset>})}</details>
-  <PrimaryAction type="submit" data-jtbd-action="loop" aria-disabled={!!need||working||state==='error'} aria-busy={working}>{working?t.working.replace('{i}',String(step)).replace('{n}',String(last+1)):need?t.need:state==='error'?t.fix:t.ready}</PrimaryAction>
  </form>
  async function copy(text:string){try{await navigator.clipboard.writeText(text);say(t.copied);manualSet('')}catch{manualSet(text);say(t.failed)}}
  const r=result
