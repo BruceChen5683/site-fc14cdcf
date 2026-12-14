@@ -7,7 +7,7 @@ import Loop from './Loop'
 export default function HomePage({config,route,content:c}:NativeRouteProps){
  const t=uiStringsFor('zh-CN')
  type Guide = (typeof c.sections)[number]
- const isDetail=(s:Guide)=>s.id==='method'||s.id==='limits'
+ const isDetail=(s:Guide)=>['method','example','regular-rate','limits'].includes(s.id)
  const guide=(s:Guide)=><><p>{rich(s.body)}</p>{(s.steps||s.items)&&<Points ordered={!!s.steps} items={(s.steps||s.items||[]).map(o=>({title:o.title,text:rich(o.body)}))}/>}{s.table&&<RateTable data={s.table}/>}</>
  return <><SiteHeader config={config} route={route}/><main id="main"><HeroTool id="calculator" title={c.h1} intro={c.heroText}><Loop t={t}/></HeroTool>
  {c.sections.filter(s=>!isDetail(s)).map(s=><Section key={s.id} title={s.title} id={"guide-"+s.id}>{guide(s)}</Section>)}
