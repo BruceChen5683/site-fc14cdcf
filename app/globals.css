@@ -68,9 +68,11 @@ button,summary{cursor:pointer}button:not(.ss-primary),summary{text-decoration:un
 :root{--accent-soft:#dcf7ee;--text-muted:#30564e}
 .ss-tool-more label:has([type=checkbox]){display:flex;align-items:center;gap:8px}
 .ss-tool-more :is(input:not([type=checkbox]),select){min-width:0;width:100%}
-.ss-tool-more fieldset{min-width:0;background:var(--surface-alt);border-radius:10px;padding:16px}
-.ss-tool-more legend{padding:4px 10px;background:var(--accent);color:var(--on-accent);border-radius:6px}
+.ss-tool-more fieldset,.ss-tool-more fieldset > legend{background:#edf8f3;color:#083d31}
+.ss-tool-more fieldset{min-width:0;border:0;border-radius:0;padding:16px}
+.ss-tool-more fieldset > legend{float:left;grid-column:1/-1;padding:0}
 .ss-tool-more summary::after{content:'＋'}.ss-tool-more[open] summary::after{content:'−'}
+.ss-tool{border-color:#538475}
 .ss-tool [aria-invalid=true]{border-color:#922333}
 .ss-tool .ss-primary[aria-disabled=true]{opacity:1;cursor:pointer}
 .ss-tool .ss-primary[aria-disabled=true]:active{background:#082f29;color:white}
