@@ -6,7 +6,17 @@ import {rich,RateTable} from './Copy'
 import Loop from './Loop'
 export default function HomePage({config,route,content:c}:NativeRouteProps){
  const t=uiStringsFor('zh-CN')
+ type Guide = (typeof c.sections)[number]
+ const isDetail=(s:Guide)=>s.id==='method'||s.id==='limits'
+ const guide=(s:Guide)=><><p>{rich(s.body)}</p>{(s.steps||s.items)&&<Points ordered={!!s.steps} items={(s.steps||s.items||[]).map(o=>({title:o.title,text:rich(o.body)}))}/>}{s.table&&<RateTable data={s.table}/>}</>
  return <><SiteHeader config={config} route={route}/><main id="main"><HeroTool id="calculator" title={c.h1} intro={c.heroText}><Loop t={t}/></HeroTool>
- {c.sections.map(s=><Section key={s.id} title={s.title} id={"guide-"+s.id}><p>{rich(s.body)}</p>{(s.steps||s.items)&&<Points ordered={!!s.steps} items={(s.steps||s.items||[]).map(o=>({title:o.title,text:rich(o.body)}))}/>}{s.table&&<RateTable data={s.table}/>}</Section>)}
- <Section title={t.faq}><Faq items={c.faq||[]}/><a className="ss-primary" href="#calculator">{c.ctas?.[0]?.label||t.title}</a></Section></main><SiteFooter config={config}/></>
+ {c.sections.filter(s=>!isDetail(s)).map(s=><Section key={s.id} title={s.title} id={"guide-"+s.id}>{guide(s)}</Section>)}
+ <Section title={t.faq}>
+ <div className="ss-faq">
+ {c.sections.filter(isDetail).map(s=><details className="ss-faq-item" key={s.id} id={"guide-"+s.id}>
+   <summary>{s.title}</summary>
+   <div className="ss-faq-answer">{guide(s)}</div>
+ </details>)}
+ </div>
+ <Faq items={c.faq||[]}/><a className="ss-primary" href="#calculator">{c.ctas?.[0]?.label||t.title}</a></Section></main><SiteFooter config={config}/></>
 }
