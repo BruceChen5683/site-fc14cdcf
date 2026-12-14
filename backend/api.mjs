@@ -48,6 +48,17 @@ export async function api(req,env){
  case 'pay/plan':return ok({plan:'free',tier:'free',active:false,authenticated:false,workspace:null,plans:[]})
  case 'pay/checkout':case 'pay/return':case 'pay/portal':case 'auth/google/start':case 'auth/google/callback':case 'pay/webhook':return fail('api_key_missing',503)
  case 'workspace/members':case 'usage/consume':return fail('unauthorized',401)
+ case '_site/results':{
+  try{
+   const now=Date.now()
+   const row=await env.DB.prepare(`SELECT count(*) AS results FROM shipsite_events
+    WHERE occurred_at>=? AND occurred_at<=? AND path='/' AND name='task_complete'
+    AND json_extract(props,'$.tool')='loop' AND json_extract(props,'$.source')='calculator'
+    AND NOT coalesce(json_extract(props,'$.probe'),0) AND NOT coalesce(json_extract(props,'$.test'),0)`)
+    .bind(new Date(now-7*86400000).toISOString(),new Date(now).toISOString()).first()
+   return ok({results:row.results})
+  }catch{return fail('storage_unavailable',503)}
+ }
  case '_site/contact':case '_site/events':{
  const data=await read(req).catch(()=>undefined);if(!data||typeof data!=='object')return fail('invalid_body',data===null?413:400)
  const ip=(env.SHIPSITE_ENVIRONMENT==='preview'&&req.headers.get('x-shipsite-qa-visit'))||req.headers.get('CF-Connecting-IP')||'local'

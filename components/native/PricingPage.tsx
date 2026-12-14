@@ -1,3 +1,4 @@
+import RecentResults from './RecentResults'
 import {Plans,PlanCard,Section,Faq,Points} from '../Layout'
 import {SiteHeader,SiteFooter} from '../site/SiteChrome'
 import type {NativeRouteProps} from './registry'
@@ -20,6 +21,7 @@ export default function PricingPage({config,route,content:c}:NativeRouteProps){
  return <><SiteHeader config={config} currentPath={route.path}/><main id="main" className="inner pricing">
  <div className="ss-lines intro"><h1>{c.h1}</h1><p>{rich(c.heroText)}</p></div>
  {c.sections.map(s=><Section key={s.id} id={s.id} title={s.title}><p>{rich(s.body)}</p>
+ {s.id==='plans'&&<><RecentResults/><p>订阅即将推出。核账版新客户首次月付首月 $4.20，之后每月 $8.40。可随时取消续费，权益保留至当期结束。扣款后 14 天内未使用当期额度，可申请全额退款。<a href="/refund/">查看退款政策</a></p></>}
  {s.items && (s.id==='plans'?<Plans periods={{month:t.monthly,year:t.annual}}>{s.items.map((item,i,items)=>{
  if(i && items[i-1].title===item.title) return null
  const month=parseOffer(item.body)
