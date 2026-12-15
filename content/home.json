@@ -104,7 +104,7 @@
               "ev_011"
             ],
             "observedAt": "2026-12-12",
-            "sourceUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+            "sourceUrl": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml"
           },
           {
             "cells": [
@@ -116,7 +116,7 @@
               "ev_011"
             ],
             "observedAt": "2026-12-12",
-            "sourceUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+            "sourceUrl": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml"
           }
         ],
         "lastCheckedAt": "2026-12-12"

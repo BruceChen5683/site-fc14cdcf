@@ -8,7 +8,7 @@ export default function HomePage({config,route,content:c}:NativeRouteProps){
  const t=uiStringsFor('zh-CN')
  type Guide = (typeof c.sections)[number]
  const isDetail=(s:Guide)=>['method','example','regular-rate','limits'].includes(s.id)
- const guide=(s:Guide)=><><p>{rich(s.body)}</p>{(s.steps||s.items)&&<Points ordered={!!s.steps} items={(s.steps||s.items||[]).map(o=>({title:o.title,text:rich(o.body)}))}/>}{s.table&&<RateTable data={s.table}/>}</>
+ const guide=(s:Guide)=><><div className="ss-stack"><p>{rich(s.body)}</p></div>{(s.steps||s.items)&&<Points ordered={!!s.steps} items={(s.steps||s.items||[]).map(o=>({title:o.title,text:rich(o.body)}))}/>}{s.table&&<RateTable data={s.table}/>}</>
  return <><SiteHeader config={config} route={route}/><main id="main"><HeroTool id="calculator" title={c.h1} intro={c.heroText}><Loop t={t}/></HeroTool>
  <nav className="ss-container ss-cluster" aria-label="测算指南">
    <a href="#guide-method">计算方法</a><a href="#guide-example">三段示例</a>

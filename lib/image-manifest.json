@@ -1,1 +1,18 @@
-{}
+{
+  "/images/return.png": {
+    "width": 600,
+    "height": 240,
+    "variants": [
+      {
+        "src": "/images/derived/return.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/return.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  }
+}
