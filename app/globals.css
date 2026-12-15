@@ -55,7 +55,7 @@ button,summary{cursor:pointer}button:not(.ss-primary),summary{text-decoration:un
 .ss-scroll table{background:white;width:100%;text-align:left}.ss-scroll td,.ss-scroll th{padding:12px;min-width:8em}.ss-scroll th{background:var(--accent);color:white}.ss-scroll tbody tr:nth-child(even){background:var(--surface-alt)}caption{text-align:left;padding-block:12px}
 .inner .intro{display:grid;row-gap:20px;padding-block:clamp(36px,6vw,88px)}.inner .intro>*{grid-column:feature;min-width:0;width:fit-content;max-inline-size:100%}.inner .intro p{width:100%}
 .inner .intro h1{font-size:clamp(40px,5vw,72px);font-weight:800;line-height:1.14;text-wrap:balance}
-.inner .intro p{max-width:41em;font-size:clamp(17px,1.45vw,21px);line-height:1.7}
+.inner .intro p:not(.ss-feature:not(.ss-head)){max-width:41em}.inner .intro p{font-size:clamp(17px,1.45vw,21px);line-height:1.7}
 .inner .intro,.inner .index,.letter,.ss-plan-card{background:var(--accent-soft)}
 .inner .index{display:flex;flex-wrap:wrap;gap:12px 24px}
 .letter{padding:clamp(18px,3vw,36px);border-radius:20px;display:grid;gap:16px}
