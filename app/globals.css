@@ -72,7 +72,7 @@ button,summary{cursor:pointer}button:not(.ss-primary),summary{text-decoration:un
 .ss-tool-more fieldset{min-width:0;border:0;border-radius:0;padding:16px}
 .ss-tool-more fieldset > legend{float:left;grid-column:1/-1;padding:0}
 .ss-tool-more summary::after{content:'＋'}.ss-tool-more[open] summary::after{content:'−'}
-.ss-tool{border-color:#538475}
+.ss-tool{border:1px solid #538475}
 .ss-tool [aria-invalid=true]{border-color:#922333}
 .ss-tool .ss-primary[aria-disabled=true]{opacity:1;cursor:pointer}
 .ss-tool .ss-primary[aria-disabled=true]:active{background:#082f29;color:white}
