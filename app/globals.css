@@ -52,7 +52,7 @@ button,summary{cursor:pointer}button:not(.ss-primary),summary{text-decoration:un
 @media(max-width:760px){.desktop{display:none}.phone{display:block;margin-left:auto}.brand{font-size:15px}.brand img{width:29px;height:29px}.quote{gap:6px}.quote select{padding-left:5px}.quote input{padding-inline:6px}}
 .ss-header-nav .drawer-login{display:none}.ss-header-drawer{background:white;border-radius:12px;padding:20px;z-index:10}.ss-header-drawer a{min-height:44px}.ss-header-nav a[aria-current]{font-weight:800}
 @container ss-header (max-width:63.99rem){.ss-header-actions .desktop{display:none}}
-.ss-scroll table{background:white;width:100%;text-align:left}.ss-scroll td,.ss-scroll th{padding:12px;min-width:8em}.ss-scroll th{background:var(--accent);color:white}.ss-scroll tbody tr:nth-child(even){background:var(--surface-alt)}caption{text-align:left;padding-block:12px}
+.ss-scroll table{background:white;width:100%;text-align:left}.ss-scroll td,.ss-scroll th{padding:12px;min-width:8em}.ss-scroll th{background:var(--accent);color:white;white-space:nowrap}.ss-scroll tbody tr:nth-child(even){background:var(--surface-alt)}caption{text-align:left;padding-block:12px}
 .inner .intro{display:grid;row-gap:20px;padding-block:clamp(36px,6vw,88px)}.inner .intro>*{grid-column:feature;min-width:0;width:fit-content;max-inline-size:100%}.inner .intro p{width:100%}
 .inner .intro h1{font-size:clamp(40px,5vw,72px);font-weight:800;line-height:1.14;text-wrap:balance}
 .inner .intro p:not(.ss-feature:not(.ss-head)){max-width:41em}.inner .intro p{font-size:clamp(17px,1.45vw,21px);line-height:1.7}
