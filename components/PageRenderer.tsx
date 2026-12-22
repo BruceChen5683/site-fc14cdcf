@@ -11,8 +11,66 @@ import { shareCard } from "../lib/share-card";
 // stays pinned and only reads the map.
 import { nativeRoutes } from "./native/registry";
 
-// One reload when a hashed chunk from the page's deploy is gone. The next deploy keeps those files; this covers the open tab.
-const CHUNK_RELOAD_SCRIPT = `(function(){try{var k="shipsite-chunk-reload:"+location.pathname;function once(){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){return}location.reload()}addEventListener("error",function(e){var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;if(String(t.src||t.href||"").indexOf("/_next/static/")>=0)once()},true);addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))once()})}catch(e){}})();`;
+// Install in the head before hydration. Never replace a document with work in progress.
+const CHUNK_RELOAD_SCRIPT = `(function(){
+  var key='shipsite-chunk-reload:'+location.pathname, interacted=false, notice;
+  function mark(){ interacted=true }
+  ['input','change','paste','drop','submit','click','pointerdown','keydown'].forEach(function(type){
+    window.addEventListener(type,mark,true);
+  });
+  function show(){
+    if(!document.body){document.addEventListener('DOMContentLoaded',show,{once:true});return}
+    if(notice && notice.isConnected)return;
+    notice=document.createElement('div');
+    notice.setAttribute('role','alert');
+    notice.style.cssText='position:fixed;bottom:1rem;left:1rem;right:1rem;z-index:9999;background:white;color:#842020;padding:1rem;border:1px solid currentColor;text-align:center';
+    notice.textContent='工具加载失败，当前内容已保留。 ';
+    var retry=document.createElement('button');
+    retry.type='button';retry.textContent='重试';
+    retry.style.cssText='background:white;color:inherit;border:1px solid currentColor;padding:.5rem 1rem;cursor:pointer';
+    retry.onclick=function(){
+      notice.remove();
+      var pending=failed.splice(0);
+      if(pending.length){
+        pending.forEach(function(node){
+          // Cloned scripts can inherit the browser's already-started flag.
+          var fresh=document.createElement(node.localName);
+          Array.from(node.attributes).forEach(function(attr){fresh.setAttribute(attr.name,attr.value)});
+          document.head.appendChild(fresh);
+        });
+        return;
+      }
+      var form=document.querySelector('form[data-tool]');
+      if(form)form.requestSubmit();
+    };
+    notice.appendChild(retry);
+    document.body.appendChild(notice);
+  }
+  var failed=[];
+  function recover(node){
+    if(!interacted){
+      try{
+        if(!sessionStorage.getItem(key)){
+          sessionStorage.setItem(key,'1');location.reload();return;
+        }
+      }catch(e){}
+    }
+    if(node && failed.indexOf(node)<0)failed.push(node);
+    show();
+  }
+  // A missing client script must not turn the calculator into a navigating GET form.
+  window.addEventListener('submit',function(e){
+    if(notice && e.target.matches('form[data-tool]') && !e.defaultPrevented){e.preventDefault();show()}
+  });
+  window.addEventListener('error',function(e){
+    var t=e.target;
+    if(t && (t.tagName==='SCRIPT'||t.tagName==='LINK') && String(t.src||t.href||'').indexOf('/_next/static/')>=0)recover(t);
+  },true);
+  window.addEventListener('unhandledrejection',function(e){
+    var r=e.reason;
+    if(r && (r.name==='ChunkLoadError'||/ChunkLoadError|Loading chunk .+ failed/.test(String(r.message||r))))recover();
+  });
+})();`;
 
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");
