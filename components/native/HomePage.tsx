@@ -25,6 +25,7 @@ export default function HomePage({config,route,content:c}:NativeRouteProps){
  </Section>
  <div className="ss-stack"><p>{c.heroText}</p></div>
  <nav className="ss-cluster" aria-label="测算指南">
+   <a href="#cny-eur-quotes">银行买入价和卖出价怎么填</a>
    <a href="#guide-method">计算方法</a><a href="#guide-example">三段示例</a>
    <a href="#guide-round-trip-quotes">两段报价对比</a><a href="#guide-limits">测算限制</a><a href="#guide-closing">结尾说明</a>
  </nav>
