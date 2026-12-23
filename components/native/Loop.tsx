@@ -85,6 +85,7 @@ export default function Loop({t}:{t:UiStrings}){
  const quiet=(text:string,fn:()=>void,format?:string)=><button data-shipsite-export={format} type="button" className="quiet" onClick={fn}>{text}</button>
  const missing=s.legs.flatMap((l,i)=>l.rate.trim()?[]:[leg(t,i)])
  const editor=<div className="loop-editor ss-stack">
+  <p>填入起始金额、各段汇率和手续费，算出换回原币后多了或少了多少钱，以及最后一段按什么汇率能打平。</p>
   <Fields><div className="quote"><label htmlFor="amount">{t.amount}</label><input {...props('amount')} type="text" inputMode="decimal" size={6} placeholder="0.00" value={s.amount} onChange={e=>change({...s,amount:e.target.value})}/>{select(-1)}{error('amount')}</div>
   {s.legs.map((l,i)=>{const from=i?s.legs[i-1].to:s.base,id=hook(i,'rate');return <div key={i} className="quote">
   <label htmlFor={id}>1 {l.divide?l.to:from} =</label><input {...props(id)} type="text" inputMode="decimal" size={5} aria-label={leg(t,i)+t.rate} placeholder={t.rate} value={l.rate} onChange={e=>update(i,{rate:e.target.value})}/>{l.divide?<strong>{from}</strong>:i===last?<strong>↩ {s.base}</strong>:select(i)}{error(id)}{error(hook(i,'to'))}
